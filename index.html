@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar / Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <h1>Family Heritage</h1>
+            </div>
+            <nav id="breadcrumb">
+                <span class="active">Dashboard</span>
+            </nav>
+            <div class="actions">
+                <button id="add-family-btn" class="btn-primary">Add Family</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="families-grid" id="families-grid">
+                    <!-- Family Cards injected here -->
+                </div>
+            </section>
+
+            <!-- Family Detail View (Canvas) -->
+            <section id="family-view" class="view">
+                <div class="family-toolbar">
+                    <button id="back-btn" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="vertical-align: middle; margin-right: 4px;">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        Back to Dashboard
+                    </button>
+                    <button id="top-add-member-btn" class="btn-primary">Add Member</button>
+                </div>
+
+                <div class="canvas-container" id="canvas-container">
+                    <div class="canvas-workspace" id="canvas-workspace">
+                        <svg class="canvas-edges" id="canvas-edges"></svg>
+                        <div class="canvas-nodes" id="canvas-nodes"></div>
+                    </div>
+
+                    <div class="zoom-controls glass-panel">
+                        <button id="zoom-out">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        <span id="zoom-level">100%</span>
+                        <button id="zoom-in">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Family Modal -->
+    <div id="family-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Create New Family</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Family Name</label>
+                    <input type="text" id="family-name-input" placeholder="e.g., The Smiths">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-family-btn" class="btn-primary">Create Family</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="member-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Add Family Member</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="member-name-input" placeholder="e.g., John Doe" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <label>Gender</label>
+                    <select id="member-gender">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Career</label>
+                    <input type="text" id="member-career-input" placeholder="e.g., Software Engineer"
+                        autocomplete="off">
+                </div>
+                <div class="input-group" id="related-to-group" style="display: none;">
+                    <label>Related To</label>
+                    <select id="member-related-to-input"></select>
+                </div>
+                <div class="input-group">
+                    <label>Relationship Type</label>
+                    <select id="member-relation-input">
+                        <option value="son">Son</option>
+                        <option value="daughter">Daughter</option>
+                        <option value="brother">Brother</option>
+                        <option value="sister">Sister</option>
+                        <option value="father">Father</option>
+                        <option value="mother">Mother</option>
+                        <option value="husband">Husband</option>
+                        <option value="wife">Wife</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-member-btn" class="btn-primary">Add Member</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
